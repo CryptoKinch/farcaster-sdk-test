@@ -1,0 +1,17 @@
+{
+  "accountAssociation": {
+    "header": "eyJmaWQiOjMyMTAzMiwidHlwZSI6ImF1dGgiLCJrZXkiOiIweGI1MzIyNUM0RURkYzI4ODdlOUUzN2FiYzRkMWNhZTRiZjJCQmU3OTYifQ",
+    "payload": "eyJkb21haW4iOiJjcnlwdG9raW5jaC5naXRodWIuaW8ifQ==",
+    "signature": "MF0wDQYJKoZIhvcNAQEBBQADLAAwKQIhANCo9f1g3WvOZGCY0YbX4SbTiZvg1HZE8JfcThwM_RgrAhB_2x5A"
+  },
+  "miniapp": {
+    "version": "1",
+    "name": "Farcaster SDK Test",
+    "iconUrl": "https://cryptokinch.github.io/farcaster-sdk-test/splash.png",
+    "homeUrl": "https://cryptokinch.github.io/farcaster-sdk-test",
+    "imageUrl": "https://cryptokinch.github.io/farcaster-sdk-test/splash.png",
+    "buttonTitle": "🧪 Test SDK",
+    "splashImageUrl": "https://cryptokinch.github.io/farcaster-sdk-test/splash.png",
+    "splashBackgroundColor": "#1a1a2e"
+  }
+}
