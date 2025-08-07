@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farcaster SDK Test</title>
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <!-- Farcaster Frame Meta -->
+    <meta property="fc:frame" content='{"version":"1","imageUrl":"https://kinchai.github.io/farcaster-sdk-test/splash.png","button":{"title":"🧪 Test SDK","action":{"type":"launch_frame","name":"Farcaster SDK Test","url":"https://kinchai.github.io/farcaster-sdk-test","splashImageUrl":"https://kinchai.github.io/farcaster-sdk-test/splash.png","splashBackgroundColor":"#1a1a2e"}}}'>
+    
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: white;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        .status {
+            border: 2px solid;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .status.pending { border-color: #f59e0b; color: #f59e0b; }
+        .status.success { border-color: #22c55e; color: #22c55e; }
+        .status.failed { border-color: #ef4444; color: #ef4444; }
+        .logs {
+            background-color: #2a2a3e;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        .info {
+            font-size: 0.8em;
+            color: #9ca3af;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="title">Hello Farcaster SDK</h1>
+        
+        <div id="status" class="status pending">
+            Ready Status: PENDING
+        </div>
+        
+        <div class="logs">
+            <h3 style="margin-top: 0; color: #a1a1aa;">Debug Logs:</h3>
+            <div id="log-container">
+                <div style="color: #6b7280; font-style: italic;">Waiting for logs...</div>
+            </div>
+        </div>
+        
+        <div class="info">
+            <div><strong>Environment Info:</strong></div>
+            <div>URL: <span id="url"></span></div>
+            <div>Viewport: <span id="viewport"></span></div>
+            <div>Mini-App Context: <span id="miniapp-status">Detecting...</span></div>
+            <div style="margin-top: 8px; font-size: 0.7em; opacity: 0.7;">
+                User Agent: <span id="useragent"></span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Simple logging system
+        const logs = [];
+        const logContainer = document.getElementById('log-container');
+        const statusEl = document.getElementById('status');
+        
+        function addLog(message) {
+            const timestamp = new Date().toISOString();
+            const logEntry = `${timestamp} - ${message}`;
+            logs.push(logEntry);
+            console.log(`[SDK-TEST] ${message}`);
+            
+            // Update UI
+            logContainer.innerHTML = logs.map(log => `<div>${log}</div>`).join('');
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        function updateStatus(status) {
+            statusEl.className = `status ${status}`;
+            statusEl.textContent = `Ready Status: ${status.toUpperCase()}`;
+            document.getElementById('title').style.color = 
+                status === 'success' ? '#22c55e' : 
+                status === 'failed' ? '#ef4444' : '#f59e0b';
+        }
+        
+        // Set environment info
+        document.getElementById('url').textContent = window.location.href;
+        document.getElementById('viewport').textContent = `${window.innerWidth}x${window.innerHeight}`;
+        document.getElementById('useragent').textContent = navigator.userAgent;
+        
+        // Start test
+        addLog('🌀 App mounted and initializing...');
+        
+        // Detect mini-app context
+        const isMiniApp = typeof window !== 'undefined' && 
+                         window.parent !== window && 
+                         !!window.postMessage;
+        
+        document.getElementById('miniapp-status').textContent = isMiniApp.toString();
+        addLog(`🕵️ Mini-app context detected: ${isMiniApp}`);
+        
+        async function testSDK() {
+            if (!isMiniApp) {
+                addLog('❌ Not in Mini App context, skipping SDK initialization');
+                updateStatus('failed');
+                return;
+            }
+            
+            try {
+                addLog('📦 Loading Farcaster SDK...');
+                
+                // Import SDK dynamically
+                const { sdk } = await import('https://unpkg.com/@farcaster/miniapp-sdk@latest/dist/index.js');
+                addLog('✅ Farcaster SDK loaded successfully');
+                
+                // Wait for DOM paint
+                addLog('🎨 Waiting for DOM paint...');
+                requestAnimationFrame(async () => {
+                    try {
+                        addLog('🚀 Calling sdk.actions.ready()...');
+                        await sdk.actions.ready();
+                        addLog('🎉 ✅ sdk.actions.ready() SUCCESS!');
+                        updateStatus('success');
+                    } catch (error) {
+                        addLog(`❌ sdk.actions.ready() FAILED: ${error.message || error}`);
+                        updateStatus('failed');
+                    }
+                });
+                
+            } catch (error) {
+                addLog(`❌ Failed to load Farcaster SDK: ${error.message || error}`);
+                updateStatus('failed');
+            }
+        }
+        
+        // Start test after small delay
+        setTimeout(testSDK, 100);
+    </script>
+</body>
+</html>
