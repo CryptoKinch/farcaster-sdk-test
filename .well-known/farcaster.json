@@ -7,22 +7,22 @@
   "miniapp": {
     "version": "1",
     "name": "Farcaster SDK Test",
-    "iconUrl": "https://kinchai.github.io/farcaster-sdk-test/splash.png",
-    "homeUrl": "https://kinchai.github.io/farcaster-sdk-test",
-    "imageUrl": "https://kinchai.github.io/farcaster-sdk-test/splash.png",
+    "iconUrl": "https://cryptokinch.github.io/farcaster-sdk-test/splash.png",
+    "homeUrl": "https://cryptokinch.github.io/farcaster-sdk-test",
+    "imageUrl": "https://cryptokinch.github.io/farcaster-sdk-test/splash.png",
     "buttonTitle": "🧪 Test SDK",
-    "splashImageUrl": "https://kinchai.github.io/farcaster-sdk-test/splash.png",
+    "splashImageUrl": "https://cryptokinch.github.io/farcaster-sdk-test/splash.png",
     "splashBackgroundColor": "#1a1a2e",
     "subtitle": "Clean SDK Test",
     "description": "Pure HTML test for Farcaster SDK ready() behavior across platforms.",
     "primaryCategory": "other",
     "tags": ["test", "debug", "sdk"],
-    "heroImageUrl": "https://kinchai.github.io/farcaster-sdk-test/splash.png",
+    "heroImageUrl": "https://cryptokinch.github.io/farcaster-sdk-test/splash.png",
     "tagline": "Debug SDK Ready Signal",
     "ogTitle": "Farcaster SDK Test",
     "ogDescription": "Pure HTML test for Farcaster SDK ready() behavior across platforms.",
-    "ogImageUrl": "https://kinchai.github.io/farcaster-sdk-test/splash.png",
-    "castShareUrl": "https://kinchai.github.io/farcaster-sdk-test",
-    "webhookUrl": "https://kinchai.github.io/farcaster-sdk-test"
+    "ogImageUrl": "https://cryptokinch.github.io/farcaster-sdk-test/splash.png",
+    "castShareUrl": "https://cryptokinch.github.io/farcaster-sdk-test",
+    "webhookUrl": "https://cryptokinch.github.io/farcaster-sdk-test"
   }
 }
